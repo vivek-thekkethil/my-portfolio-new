@@ -1,0 +1,38 @@
+/* ==============================================
+   CHRISTMAS — see js/xmas.js, which adds .xmas to
+   <html> in season. Nothing here shows without it.
+   ============================================== */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9994;                /* over the page, under the chat and floating buttons */
+  pointer-events: none;
+}
+
+/* snow lying on a button; it has to poke out above the top edge */
+.xmas .has-snow { overflow: visible; }
+.xmas .btn.has-snow::after,     /* these effects relied on the button clipping them */
+.xmas .btn.has-snow > span[style*="rippleOut"] { display: none; }
+.xmas-pile {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Santa hat on the chat photo (the walking character's is drawn in js/buddy.js) */
+.askai-avatar img.xmas-hat {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  top: -9px;
+  left: 14px;
+  width: 21px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  rotate: 3deg;
+}
