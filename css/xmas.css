@@ -1,0 +1,54 @@
+/* ==============================================
+   CHRISTMAS — see js/xmas.js, which adds .xmas to
+   <html> in season. Nothing here shows without it.
+   ============================================== */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9994;                /* over the page, under the chat and floating buttons */
+  pointer-events: none;
+}
+
+/* snow lying on a button; it has to poke out above the top edge */
+.xmas .has-snow { overflow: visible; }
+.xmas .btn.has-snow::after,     /* these effects relied on the button clipping them */
+.xmas .btn.has-snow > span[style*="rippleOut"] { display: none; }
+.xmas-pile {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Santa hats on the photos (the walking character's is drawn in js/buddy.js) */
+.xmas-hat { position: absolute; max-width: none; pointer-events: none; }
+.owl-carousel .owl-item img.xmas-hat-hero {
+  display: none;                /* on phones the photo sits behind the text */
+  height: auto;
+  z-index: 3;
+  rotate: 3deg;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
+  translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px);   /* moves with the photo */
+  transition: translate 0.4s var(--ease-out);
+  animation: heroPortraitIn 1.2s var(--ease-out) 0.5s both;
+}
+@media (min-width: 992px) {
+  .owl-carousel .owl-item img.xmas-hat-hero { display: block; }
+  .xmas .owl-carousel .owl-item img.hero-portrait { max-height: 560px; }   /* headroom for the hat */
+}
+.askai-avatar img.xmas-hat-chat {
+  top: -9px;
+  left: 14px;
+  width: 21px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  rotate: 3deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owl-carousel .owl-item img.xmas-hat-hero { animation: none; }
+}

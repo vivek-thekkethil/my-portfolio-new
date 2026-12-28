@@ -173,6 +173,7 @@
     P.head = add(add(add(P.chest, up, 24.6), fwd(yaw), 1.2), [0, 1, 0], look[1] * 0.6 * idle);
     P.gaze = [look[0] * idle, look[1] * idle];
     P.pitch = look[1] * 9 * idle;
+    P.flop = [Math.cos(step - 0.9) * going + Math.sin(clock * 1.3) * 0.25 * idle, Math.cos(2 * step - 1.1) * going];   // hat tip trails the bounce
     P.smile = ease((t - 4.4 * T) / T);
     var b = clock % 3.7;
     P.blink = b < 0.16 ? Math.sin(Math.PI * b / 0.16) : 0;
@@ -468,6 +469,39 @@
       }
       curls(true);
       ears.forEach(function (a) { if (on(a, 0).z > 0) ear(a); });
+      if (window.VivekBuddy.hat) santaHat(P, on);
+    }
+
+    // Christmas: a floppy hat whose tip hangs back over his left shoulder
+    function santaHat(P, on) {
+      var F = fwd(P.headYaw), R = right(P.headYaw), n, q;
+      function at(r, u, f) { return add(add(add(P.head, R, r), [0, u, 0]), F, f); }
+      var sw = P.flop[0], bo = P.flop[1];
+      var base = []; for (n = 0; n < 360; n += 20) base.push(on(n, 36 - 11 * (1 - Math.cos(n * RAD)), 1.08).w);
+      var tip = at(-14.5 - sw * 1.3, 9.5 - bo * 1.2, -9 - bo * 0.6);
+      var c = pt(at(0, 14, 0)), g = ctx.createLinearGradient(c[0] - 11, c[1] + 3, c[0] + 11, c[1] - 5);
+      g.addColorStop(0, '#8f0c19'); g.addColorStop(0.5, '#cf1c2c'); g.addColorStop(1, '#ec3a48');
+      function pom() {
+        var p = pt(tip);
+        ctx.fillStyle = '#cfd6e6'; ctx.beginPath(); ctx.arc(p[0], p[1] + 0.3, 3.9, 0, 7); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p[0] + 0.5, p[1] - 0.5, 3.1, 0, 7); ctx.fill();
+      }
+      hull(base.filter(function (w) { return w[2] - P.head[2] > -4; }), g, 1.2);
+      // the felt: a tapering tube along a curve that rises, folds over and hangs down to the tip
+      var a0 = at(0, 16.5, -0.5), a1 = at(1, 26, -1), a2 = at(-12.5 - sw * 0.6, 28 - bo * 0.5, -7);
+      ctx.fillStyle = g;
+      for (n = 0; n <= 40; n++) {
+        var u = n / 40, v = 1 - u;
+        q = pt([0, 1, 2].map(function (k) { return v * v * v * a0[k] + 3 * v * v * u * a1[k] + 3 * v * u * u * a2[k] + u * u * u * tip[k]; }));
+        ctx.beginPath(); ctx.arc(q[0], q[1], lerp(9.6, 1.8, Math.pow(u, 0.8)), 0, 7); ctx.fill();
+      }
+      pom();
+      // fluffy brim, only the part that faces us
+      var fur = [];
+      for (n = 0; n < 360; n += 15) { q = on(n, 36 - 11 * (1 - Math.cos(n * RAD)), 1.1); if (q.z > -1.5) fur.push(q); }
+      fur.sort(function (a, b) { return a.z - b.z; });
+      ctx.fillStyle = '#cfd6e6'; fur.forEach(function (f) { ctx.beginPath(); ctx.arc(f.p[0], f.p[1] + 0.5, 2.9, 0, 7); ctx.fill(); });
+      ctx.fillStyle = '#fff'; fur.forEach(function (f) { ctx.beginPath(); ctx.arc(f.p[0] + 0.2, f.p[1] - 0.4, 2.4, 0, 7); ctx.fill(); });
     }
 
     function shadow(P) {
@@ -507,6 +541,7 @@
   /* ---------- public API ---------- */
   window.VivekBuddy = {
     pose: pose, start: START, end: END,
+    hat: false,                    // js/xmas.js turns this on in season
     create: function (canvas) {
       var dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
       canvas.width = W * dpr; canvas.height = H * dpr;
