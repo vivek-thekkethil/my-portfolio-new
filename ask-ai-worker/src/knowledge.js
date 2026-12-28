@@ -41,6 +41,7 @@ Vivek Krishnan is a Full Stack Developer based in Dubai, UAE (Al Karama), with 4
 
 ## Projects
 - HRHub (https://hr.hrhub.ae/) — HR management system: employees, visas (active/expiring), payroll trends, leave approvals, open jobs and workforce analytics in one dashboard. Built with Next.js, using Claude for AI-assisted development.
+- Property Hub (https://pm.propcrm.ae/login) — property management system: buildings, units, tenants, leases/contracts, collections, maintenance and legal cases for a whole portfolio in one place.
 - PropCRM (https://www.propcrm.com/) — SaaS real-estate CRM for leads, properties and client relationships. Vivek built CRM modules, REST APIs, Vue.js interfaces, WhatsApp/email notifications, query optimizations and role-based access control (Laravel, Vue.js, MySQL).
 - T-Card SaaS Platform (https://tcard.leantransitionsolutions.com/) — SaaS application for Lean Transition Solutions (Symfony, CodeIgniter).
 - Augustoni Academy CMS (https://academy.augustoni.swiss/) — Laravel content management system.
