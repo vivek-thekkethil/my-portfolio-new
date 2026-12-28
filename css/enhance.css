@@ -492,7 +492,8 @@ section[id] { scroll-margin-top: 70px; }
 }
 .ftco-counter .block-18:hover { transform: translateY(-6px); border-color: rgba(255, 189, 57, 0.35); }
 .ftco-counter .block-18 .text strong.number { font-size: 40px; font-weight: 800; }
-.ftco-counter .text strong.number.num-plus::after { content: '+'; }
+.ftco-counter .text strong.number.num-plus::after,
+#about-section .number.num-plus::after { content: '+'; }
 .ftco-counter .text span { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
 
 /* ============================================================
