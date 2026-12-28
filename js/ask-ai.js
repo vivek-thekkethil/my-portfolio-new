@@ -99,10 +99,10 @@
   launcher.setAttribute('aria-haspopup', 'dialog');
   launcher.setAttribute('aria-expanded', 'false');
   launcher.setAttribute('aria-label', "Ask my AI — chat with Vivek's assistant");
-  // a little Vivek: a cut-out photo; the walk is driven by walkIn() below
+  // a little animated Vivek, drawn by js/buddy.js
   launcher.innerHTML =
     '<span class="askai-buddy" aria-hidden="true">' +
-      '<span class="askai-buddy-frame"><span class="askai-pose"></span><span class="askai-pose"></span></span>' +
+      '<canvas class="askai-buddy-canvas"></canvas>' +
     '</span>' +
     '<span class="askai-launcher-text"><i class="fas fa-wand-magic-sparkles"></i> Ask my AI</span>';
 
@@ -342,46 +342,13 @@
   input.addEventListener('input', autosize);
 
   /* Vivek walks in from the left once the preloader is gone,
-     turns to face you, and says hi in a speech bubble */
+     turns to face you, waves, and says hi in a speech bubble */
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var frame = launcher.querySelector('.askai-buddy-frame');
-  var poses = launcher.querySelectorAll('.askai-pose');
-
-  // poses in images/vivek-walk.webp
-  var FRONT = 0, THREE_Q = 1, PROFILE = 2, PROFILE_STRIDE = 3, THREE_Q_STRIDE = 4;
-  var WALK_FROM = -144;   // px, matches the off-screen translate in ask-ai.css
-  var WALK_MS   = 2100;
-  var STRIDE    = 48;     // px covered per step, so his feet keep pace with the ground
-
-  function setPose(a, b, mix) {
-    poses[0].style.backgroundPositionX = a * 25 + '%';
-    poses[1].style.backgroundPositionX = b * 25 + '%';
-    poses[1].style.opacity = mix;
-  }
-
-  // walks in side-on, then turns toward the visitor over his last two steps
-  function poseForStep(i, steps) {
-    var left = steps - i;
-    if (left <= 1) return THREE_Q;
-    if (left === 2) return THREE_Q_STRIDE;
-    return i % 2 ? PROFILE : PROFILE_STRIDE;
-  }
+  var buddy = window.VivekBuddy && window.VivekBuddy.create(launcher.querySelector('.askai-buddy-canvas'));
 
   function arrive() {
-    launcher.classList.remove('is-walking');
-    launcher.style.removeProperty('translate');
-    frame.style.removeProperty('transform');
-    launcher.classList.add('is-arrived', 'is-waving');
-    // crossfade from his last step into the standing pose
-    poses[1].style.backgroundPositionX = FRONT * 25 + '%';
-    poses[1].style.transition = 'opacity 0.35s ease';
-    poses[1].style.opacity = 1;
-    setTimeout(function () {
-      poses[1].style.transition = '';
-      setPose(FRONT, FRONT, 0);
-    }, 400);
-    setTimeout(function () { launcher.classList.remove('is-waving'); }, 1900);
+    launcher.classList.add('is-arrived');
+    setTimeout(function () { if (buddy) buddy.wave(); }, 350);
     setTimeout(function () {
       if (!panel.hidden) return;
       nudge.classList.add('is-visible');
@@ -390,24 +357,14 @@
   }
 
   function walkIn() {
-    if (reduceMotion) { setPose(FRONT, FRONT, 0); arrive(); return; }
-    var steps = Math.ceil(-WALK_FROM / STRIDE);
-    var start = performance.now();
-    launcher.classList.add('is-walking');
-    (function tick(now) {
-      var t = Math.min(1, (now - start) / WALK_MS);
-      // steady stroll that slows into the stop
-      var e = 0.55 * t + 0.45 * (1 - (1 - t) * (1 - t));
-      var p = (-WALK_FROM * e) / STRIDE;
-      var i = Math.floor(p), f = p - i;
-      // hold each pose, then blend into the next just before the foot lands
-      var mix = Math.max(0, Math.min(1, (f - 0.75) / 0.25));
-      setPose(poseForStep(i, steps), poseForStep(Math.min(i + 1, steps - 1), steps), mix * mix * (3 - 2 * mix));
-      launcher.style.translate = (WALK_FROM * (1 - e)).toFixed(1) + 'px 0';
-      // rises over the planted leg and dips as the next foot lands, leaning slightly into the walk
-      frame.style.transform = 'translateY(' + (-3.5 * Math.sin(Math.PI * f)).toFixed(2) + 'px) rotate(' + (0.6 + 0.6 * Math.sin(Math.PI * f)).toFixed(2) + 'deg)';
-      if (t < 1) requestAnimationFrame(tick); else arrive();
-    })(start);
+    if (!buddy) { arrive(); return; }
+    if (reduceMotion) { buddy.stand(); arrive(); return; }
+    buddy.walkIn(arrive);
+    launcher.addEventListener('pointerenter', buddy.wave);
+    // no need to draw him while the chat covers him
+    new MutationObserver(function () {
+      if (launcher.classList.contains('is-hidden')) buddy.pause(); else buddy.resume();
+    }).observe(launcher, { attributes: true, attributeFilter: ['class'] });
   }
 
   (function waitForPreloader() {
