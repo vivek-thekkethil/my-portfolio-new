@@ -19,27 +19,6 @@
   document.documentElement.classList.add('xmas');
   if (window.VivekBuddy) window.VivekBuddy.hat = true;          // he puts it on in js/buddy.js
 
-  /* ---------- hats on the photos ---------- */
-  function hat(cls) {
-    var h = document.createElement('img');
-    h.src = 'images/santa-hat.webp';
-    h.alt = '';
-    h.className = 'xmas-hat ' + cls;
-    return h;
-  }
-  document.querySelectorAll('img.hero-portrait').forEach(function (img) {
-    var h = hat('xmas-hat-hero');
-    img.after(h);
-    function place() {                                          // follows the photo's size and position
-      h.style.width = img.offsetWidth * 0.475 + 'px';
-      h.style.left = img.offsetLeft + img.offsetWidth * 0.345 + 'px';
-      h.style.top = img.offsetTop - img.offsetHeight * 0.212 + 'px';
-    }
-    new ResizeObserver(place).observe(img);
-    window.addEventListener('resize', place);
-    place();
-  });
-
   /* ---------- falling snow ---------- */
   var sky = document.createElement('canvas'), ctx = sky.getContext('2d');
   sky.className = 'xmas-snow';
@@ -244,7 +223,13 @@
       el.addEventListener('pointerenter', function () { p.shake(); });
     });
     var face = document.querySelector('.askai-avatar');
-    if (face) face.appendChild(hat('xmas-hat-chat'));
+    if (face) {
+      var hat = document.createElement('img');
+      hat.src = 'images/santa-hat.webp';
+      hat.alt = '';
+      hat.className = 'xmas-hat';
+      face.appendChild(hat);
+    }
     if (calm) return;
     setInterval(function () {                                   // slow enough not to need every frame
       if (document.hidden) return;
