@@ -25,6 +25,8 @@
   var FAQ = [
     { k: /hrhub|\bhr\b|human resource/i,
       a: "**HRHub** is an HR management system Vivek built with **Next.js**, using Claude for AI-assisted development. It brings employees, visas, payroll trends, leave approvals and hiring into one dashboard. You can see it live at [hr.hrhub.ae](https://hr.hrhub.ae/)." },
+    { k: /property\s*hub|property management|tenant|lease/i,
+      a: "**Property Hub** is a property management system Vivek built. It brings buildings, units, tenants, leases, collections, maintenance and legal cases into one place. You can see it at [pm.propcrm.ae](https://pm.propcrm.ae/login)." },
     { k: /crm|real.?estate|propert|lead/i,
       a: "Yes. At **Property Matters** in Dubai (Mar 2025 – present) Vivek builds a real-estate CRM: lead management, property listings, client workflows, WhatsApp and email automation, REST APIs and role-based access control, using Laravel, Vue.js and MySQL. He also worked on **PropCRM**, a SaaS real-estate CRM." },
     { k: /\bai\b|claude|llm|gpt|chatbot|machine|automation|prompt/i,
@@ -40,7 +42,7 @@
     { k: /where|location|based|dubai|uae|relocat/i,
       a: "Vivek is based in **Dubai, UAE**." },
     { k: /project|portfolio|built|work samples/i,
-      a: "Highlights include **HRHub** (HR management, Next.js), **PropCRM** (real-estate CRM), the **T-Card SaaS platform**, Mondial Xpress (e-commerce) and the Augustoni Academy CMS. See them in the [projects section](#projects-section)." }
+      a: "Highlights include **HRHub** (HR management, Next.js), **Property Hub** (property management), **PropCRM** (real-estate CRM), the **T-Card SaaS platform**, Mondial Xpress (e-commerce) and the Augustoni Academy CMS. See them in the [projects section](#projects-section)." }
   ];
   var FAQ_DEFAULT = "I can answer questions about Vivek's experience, skills, projects, AI work and availability. Try one of the suggestions below, or reach him directly via the [contact form](#contact-section).";
 
